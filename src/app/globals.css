@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -12,15 +12,60 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@page {
+  size: A4;
+  margin: 9mm;
+}
+
+@media print {
+  .admin-shell-header {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .print-toolbar {
+    display: none !important;
+  }
+
+  .print-qr-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 3mm !important;
+  }
+
+  .qr-sticker {
+    min-height: 69mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 0.3mm solid #333 !important;
+    border-radius: 2mm !important;
+    padding: 3mm !important;
+    box-shadow: none !important;
+  }
+
+  .qr-sticker > div {
+    width: 30mm !important;
+    height: 30mm !important;
+    margin-block: 2mm !important;
+  }
+
+  .qr-sticker canvas {
+    width: 30mm !important;
+    height: 30mm !important;
+  }
+
+  .qr-sticker h2 {
+    font-size: 12pt !important;
+  }
 }

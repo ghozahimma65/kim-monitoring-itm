@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TankTruck {
+  id                   String    @id @default(uuid())
+  noPolisi             String    @unique
+  merkTahun            String
+  jenisMuatan          String    // BBM or LPG
+  kapasitasTangki      String
+  namaPt               String
+  noKim                String
+  kimExpiredAt         DateTime
+  keurExpiredAt        DateTime
+  stnkExpiredAt        DateTime
+  noPsv                String?
+  psvExpiredAt         DateTime?
+  noBejanaTekan        String?
+  bejanaTekanExpiredAt DateTime?
+  statusProsesKim      String    @default("AKTIF") // AKTIF, DALAM_PROSES, or DITOLAK
+  catatanProses        String?
+  qrToken              String    @unique
+  scanLogs             ScanLog[]
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+model ScanLog {
+  id            String    @id @default(uuid())
+  truckId       String
+  truck         TankTruck @relation(fields: [truckId], references: [id], onDelete: Cascade)
+  scannedAt     DateTime  @default(now())
+  statusHasil   String    // VALID, WARNING_H10, or EXPIRED
+  detailMasalah String?
+}
+
+model User {
+  id       String @id @default(uuid())
+  username String @unique
+  password String
+  role     String @default("ADMIN_HSSE") // ADMIN_HSSE or PETUGAS_GATE
+}
